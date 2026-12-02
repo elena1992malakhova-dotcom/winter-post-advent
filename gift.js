@@ -48,7 +48,7 @@ if (preview) {
   $('#backLink').href = 'index.html?preview=1';
 }
 if (!preview && count !== 24) {
-  $('.intro p').textContent = 'Каждая собранная марка становится украшением на ёлке. Откройте все письма, чтобы добраться до конверта под ней.';
+  $('.intro p').textContent = 'Каждая собранная марка становится украшением на ёлке. Когда появятся все 24, откройте конверт с ответным письмом под ней.';
   $('#locked').hidden = false;
   $('#progress').textContent = `Собрано марок: ${count} / 24`;
   $('#locked .button').href = 'index.html';

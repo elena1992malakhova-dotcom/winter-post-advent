@@ -44,10 +44,10 @@ function render() {
   const count = POST.filter(d => state.collected[d.day]).length;
   $('#progress').textContent = `Собрано марок: ${count} / 24`;
   $('#rewardText').textContent = count === 24
-    ? 'Коллекция полная! Ваша ёлка и скретч-подарок уже ждут вас на отдельной странице.'
-    : 'Соберите все 24 марки. Тогда на отдельной странице с ёлкой вы сможете стереть защитный слой и выбрать ответное письмо.';
+    ? 'Все 24 марки собраны! Они украсят ёлку на странице подарка. Под ней вас ждёт конверт: сотрите защитный слой и выберите ответное письмо.'
+    : 'Открывайте письма и собирайте марки. Все 24 марки украсят ёлку на странице подарка, а под ней вас будет ждать конверт с ответным письмом.';
   $('#giftLink').href = preview ? 'gift.html?preview=1' : 'gift.html';
-  $('#giftLink').textContent = count === 24 || preview ? 'Перейти к праздничной ёлке' : 'Посмотреть ёлку';
+  $('#giftLink').textContent = count === 24 || preview ? 'Открыть подарок' : 'Посмотреть коллекцию и подарок';
   document.querySelectorAll('.tile').forEach(b => b.onclick = () => openDay(Number(b.dataset.day)));
 }
 function openDay(n) {
@@ -86,7 +86,7 @@ document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => {
 if (preview) {
   $('#previewNote').hidden = false;
   $('#previewNote').innerHTML = giftPreview
-    ? 'Предпросмотр подарка. <a href="gift.html?preview=1">Открыть страницу с ёлкой</a> или <a href="?preview=1">вернуться ко всем письмам</a>.'
+    ? 'Предпросмотр подарка. <a href="gift.html?preview=1">Открыть страницу подарка</a> или <a href="?preview=1">вернуться ко всем письмам</a>.'
     : 'Это предпросмотр: здесь можно открыть все 24 письма. <a href="gift.html?preview=1">Посмотреть подарок</a>. Марки и заметки здесь не влияют на обычный календарь.';
 }
 render();

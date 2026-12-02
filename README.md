@@ -4,7 +4,7 @@
 
 ## GitHub Pages
 
-Сайт статический. Главная страница — `index.html`, финальная ёлка — `gift.html`. Все пути к изображениям и скриптам относительные, поэтому сайт работает и по адресу репозитория вида `https://USERNAME.github.io/REPOSITORY/`.
+Сайт статический. Главная страница — `index.html`, страница подарка с ёлкой — `gift.html`. Все пути к изображениям и скриптам относительные, поэтому сайт работает и по адресу репозитория вида `https://USERNAME.github.io/REPOSITORY/`.
 
 После первого размещения файлов в ветке `main` включите GitHub Pages в **Settings → Pages → Build and deployment → GitHub Actions**. Файл `.github/workflows/pages.yml` публикует обновления автоматически при каждом изменении ветки `main`.
 
