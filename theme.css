@@ -1,0 +1,142 @@
+:root {
+  --ink: #315b4b;
+  --muted: #52665c;
+  --red: #8d3443;
+  --paper: #f4e9d5;
+  --gold: #c49a55;
+}
+
+body {
+  background:
+    radial-gradient(circle at 8% 18%, #d7e3d6 0, transparent 31%),
+    radial-gradient(circle at 94% 58%, #e5c9b8 0, transparent 30%),
+    #f4e9d5;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+body.calendar-page > header {
+  background:
+    radial-gradient(circle at 12% 18%, #547864 0, transparent 34%),
+    radial-gradient(circle at 90% 95%, #244b3e 0, transparent 38%),
+    #315b4b;
+  border-bottom: 5px solid var(--gold);
+  color: #f4e9d5;
+  padding: 51px 20px 55px;
+  box-shadow: 0 14px 30px #213d3026;
+}
+
+.calendar-page header .eyebrow { color: #e4c487; font-size: 12px; }
+.calendar-page header p { color: #f4e9d5; font-size: 17px; }
+.calendar-page .shell { padding-top: 30px; }
+
+.howto, .replyLetter, .letter, .locked, .giftBox, .replyArea {
+  background: #fff8e9;
+  border-color: #c49a55;
+  box-shadow: 0 14px 28px #4937211c;
+}
+.howto { border-top: 5px solid var(--gold); }
+.step { border-left-color: var(--red); }
+.step strong { color: var(--red); }
+.step p, .reward p, .intro p { color: var(--muted); }
+
+.calendar-page .toolbar {
+  background: #8d3443;
+  border: 1px solid #752b39;
+  box-shadow: 0 13px 27px #51232a2e;
+}
+.calendar-page .filters button {
+  border-color: #ecd6bd;
+  color: #fff8e9;
+  font-weight: 700;
+}
+.calendar-page .filters button.active,
+.calendar-page .filters button:hover {
+  background: #fff8e9;
+  border-color: #fff8e9;
+  color: #762c3b;
+}
+.calendar-page .progress { color: #fff8e9; font-size: 14px; }
+
+.tile {
+  background: linear-gradient(145deg, #fff9ec, #e9d7bb);
+  border-color: #c49a55;
+  box-shadow: 0 9px 18px #50382626;
+}
+.tile:not(.locked):nth-child(6n+3),
+.tile:not(.locked):nth-child(6n+6) {
+  background: linear-gradient(145deg, #f8f2e7, #d7e3d6);
+}
+.tile:before { border-color: #d3b58a; }
+.tile .n {
+  background: #8d3443;
+  border-color: #fff8e9;
+  color: #fff8e9;
+}
+.tile .thumb { filter: saturate(1.08); }
+.tile.done:after { background: #8d3443; }
+.tile.locked { background: #ddd7c9; border-color: #bfb3a0; }
+.tile.locked .n { background: #f8f2e7; color: var(--ink); border-color: #c7b9a2; }
+
+.reward {
+  background:
+    radial-gradient(circle at 95% 0, #537763 0, transparent 38%),
+    #315b4b;
+  border: 2px solid #c49a55;
+  color: #fff8e9;
+  box-shadow: 0 16px 30px #2545362b;
+}
+.reward h2, .reward p, .rewardList { color: #fff8e9; }
+.rewardDetails { border-top-color: #b2bba3; }
+.reward img { border: 2px solid #e6ca95; }
+.rewardLink, .collect { background: #8d3443; color: #fff8e9; }
+.rewardLink:hover, .collect:hover { background: #762a38; }
+
+.letterArt { background: #315b4b; }
+.case { border-left-color: #8d3443; color: #304a3d; }
+.choice.selected, .replyChoices button.active { background: #dce8d9; border-color: #315b4b; }
+.insight, .replyWords, .words { background: #e1ebdd; border-left-color: #315b4b; }
+.task, .choiceFeedback { background: #f3e5d0; border-left-color: #c49a55; }
+.footer { color: #3e584b; }
+.footer a { color: #8d3443; }
+
+body.gift-page .back { color: #8d3443; }
+body.gift-page .intro {
+  max-width: 760px;
+  margin: 20px auto 23px;
+  padding: 33px 30px 35px;
+  background:
+    radial-gradient(circle at 90% 15%, #aa5260 0, transparent 35%),
+    #8d3443;
+  color: #fff8e9;
+  border-bottom: 5px solid #c49a55;
+  border-radius: 22px;
+  box-shadow: 0 14px 26px #602a3529;
+}
+body.gift-page .intro .eyebrow { color: #f3d9a8; }
+body.gift-page .intro p { color: #fff8e9; }
+body.gift-page .treeScene {
+  background: #fff8e9;
+  border: 2px solid #c49a55;
+  border-radius: 22px;
+  box-shadow: 0 14px 30px #4937211c;
+  overflow: hidden;
+  padding: 8px;
+}
+body.gift-page .choice.active { background: #315b4b; color: #fff8e9; border-color: #315b4b; }
+body.gift-page .choice.active small { color: #f4e9d5; }
+body.gift-page .preview { background: #dce8d9; color: #315b4b; }
+
+button:focus-visible, a:focus-visible, textarea:focus-visible {
+  outline: 3px solid #c49a55;
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  body.calendar-page > header { padding: 39px 17px 42px; }
+  .calendar-page header p { font-size: 16px; }
+  .calendar-page .shell { padding-top: 19px; }
+  .calendar-page .toolbar { padding: 16px; }
+  .calendar-page .progress { width: 100%; }
+  body.gift-page .intro { padding: 26px 20px 29px; }
+}
