@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ёлка ответных писем — Почта зимних историй</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+    @font-face{font-family:Fet;src:url('assets/fonts/Fet.ttf') format('truetype');font-display:swap}
+    :root{--ink:#294336;--red:#883e4b;--paper:#fffaf0;--gold:#b58d50;--muted:#667468}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font:16px/1.65 Manrope,Arial,sans-serif;background:radial-gradient(circle at 10% 12%,#e0e9df,transparent 34%),radial-gradient(circle at 92% 78%,#e9dfd4,transparent 36%),#f5f0e5}
+    button{font:inherit;cursor:pointer}
+    #snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+    main{max-width:980px;margin:auto;padding:26px 20px 85px;position:relative}
+    .back{display:inline-flex;color:var(--red);font-weight:800;text-decoration:none;border-bottom:1px solid currentColor}
+    .intro{text-align:center;margin:20px auto 0;max-width:700px}
+    .eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+    h1,h2,h3,h4{font-family:Fet,Georgia,serif;font-weight:400;line-height:1.15}
+    h1{font-size:clamp(47px,7vw,80px);margin:7px 0 9px}
+    .intro p{margin:0;color:var(--muted);font-size:17px}
+    .preview{max-width:680px;margin:18px auto 0;padding:10px 15px;border-radius:12px;background:#e8f0e5;font-size:14px;text-align:center;color:#315d42}
+    .preview[hidden],.locked[hidden],.unlocked[hidden],.letter[hidden],.replyArea[hidden]{display:none}
+    .treeScene{max-width:690px;margin:12px auto -36px;position:relative}
+    .treeScene svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 15px #3857411b)}
+    .star{filter:drop-shadow(0 0 12px #fff3ae)}
+    .locked,.giftBox,.replyArea{background:#fffbf2ee;border:1px solid #dec8a4;border-radius:21px;box-shadow:0 16px 38px #53442c15;position:relative;z-index:2}
+    .locked,.giftBox{max-width:620px;margin:0 auto;text-align:center;padding:24px 26px 27px}
+    .locked h2,.giftBox h2{font-size:clamp(31px,4vw,43px);margin:0 0 9px}
+    .locked p,.giftBox p{margin:0;color:var(--muted)}
+    .status{font-weight:800;color:var(--red)!important;margin:10px 0!important}
+    .button,.choice{display:inline-block;border:0;border-radius:40px;background:var(--red);color:white;padding:11px 20px;text-decoration:none;font-weight:800;margin-top:15px}
+    .scratch{position:relative;margin:20px auto 0;width:min(100%,430px);height:132px;border-radius:15px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#f6dfad,#d1ad73);border:1px solid #c99f5f;box-shadow:inset 0 0 0 7px #fff9e591}
+    .scratch .under{font-family:Fet,Georgia,serif;font-size:clamp(28px,5vw,41px);line-height:1.12;padding:0 15px}
+    .scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+    .skip{display:block;margin:10px auto 0;border:0;background:transparent;color:var(--red);text-decoration:underline;font-weight:700;font-size:14px}
+    .replyArea{max-width:790px;margin:22px auto 0;padding:25px}
+    .replyArea h2{text-align:center;font-size:clamp(31px,5vw,43px);margin:0 0 7px}
+    .replyArea>p{text-align:center;margin:0 auto 17px;max-width:660px;color:var(--muted)}
+    .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .choice{text-align:left;margin:0;border:1px solid #d5bd98;background:#fff9ed;color:var(--ink);border-radius:13px;line-height:1.35;padding:14px}
+    .choice.active{background:#e8f0e5;border-color:#587a64}
+    .choice small{display:block;font-size:12px;color:var(--muted);margin-top:5px;font-weight:600}
+    .letter{margin-top:18px;background:#fffdf8;border:1px solid #e4d4b8;border-radius:14px;padding:24px 27px}
+    .letter h3{font-size:35px;margin:6px 0 10px}
+    .letter h4{font-family:Manrope,Arial,sans-serif;font-size:17px;color:var(--red);font-weight:800;margin:20px 0 5px}
+    .letter p{margin:5px 0}
+    .letter ul{margin:6px 0;padding-left:22px}.letter li{margin:6px 0}
+    .words{margin-top:17px;background:#eef2e8;border-left:3px solid #69876d;padding:13px 17px;border-radius:6px}
+    .consult{margin:22px auto 0;max-width:690px;text-align:center;color:var(--muted)}
+    .consult a{color:var(--red);font-weight:800}
+    .contacts{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:42px auto 0;text-align:center;color:var(--muted);font-size:14px}.contacts a{color:var(--red);font-weight:800;text-decoration:none}.contacts a:hover{text-decoration:underline}
+    @media(max-width:650px){main{padding:18px 12px 60px}.treeScene{margin-bottom:-22px}.choices{grid-template-columns:1fr}.locked,.giftBox,.replyArea{padding:19px}.letter{padding:18px}.intro p{font-size:15px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <a class="back" id="backLink" href="index.html">Вернуться к письмам</a>
+  <header class="intro"><span class="eyebrow">Почта зимних историй · финал</span><h1>Ёлка ответных писем</h1><p>Все собранные марки украсили ёлку. Под ней вас ждёт конверт с подарком.</p></header>
+  <div class="preview" id="previewNote" hidden>Предпросмотр подарка: здесь можно увидеть ёлку и попробовать стереть защитный слой. Это не меняет коллекцию в обычном календаре.</div>
+  <div class="treeScene">
+    <svg viewBox="0 0 700 770" role="img" aria-label="Акварельная новогодняя ёлка с 24 собранными марками">
+      <defs>
+        <linearGradient id="pine" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9bbb9e"/><stop offset=".45" stop-color="#416d5b"/><stop offset="1" stop-color="#244c42"/></linearGradient>
+        <linearGradient id="wash" x1="0" x2="1"><stop stop-color="#b9ceaa" stop-opacity=".42"/><stop offset="1" stop-color="#345f50" stop-opacity=".16"/></linearGradient>
+        <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <ellipse cx="350" cy="731" rx="264" ry="25" fill="#b5c5b2" opacity=".35" filter="url(#soft)"/>
+      <path d="M326 652h49l13 89h-75z" fill="#97775c"/>
+      <path d="M350 76 C300 185 265 217 217 284 C248 282 263 279 281 274 C224 358 172 421 126 486 C165 486 187 479 204 474 C149 553 100 610 70 654 C170 672 270 665 350 660 C446 665 548 672 630 654 C585 606 539 537 496 474 C519 480 546 486 576 486 C536 426 474 356 417 274 C436 281 458 284 484 284 C439 215 396 153 350 76Z" fill="#547d66" opacity=".45" filter="url(#soft)"/>
+      <path d="M350 72 C306 166 271 225 220 279 L282 269 C226 357 171 421 122 480 L204 467 C146 554 103 608 72 650 Q226 675 350 655 Q498 675 628 650 C575 581 531 520 496 467 L578 480 C529 421 474 357 418 269 L480 279 C425 211 389 145 350 72Z" fill="url(#pine)" stroke="#587a65" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M350 102 C305 205 261 279 222 349 M352 145 C415 256 455 336 514 409 M310 340 C266 420 187 536 139 610 M410 344 C476 436 518 538 579 612" fill="none" stroke="url(#wash)" stroke-width="65" stroke-linecap="round" opacity=".68"/>
+      <path d="M245 286 Q353 319 460 284 M189 469 Q352 526 512 467 M111 635 Q350 707 591 634" fill="none" stroke="#dfc78d" stroke-width="3" opacity=".72"/>
+      <path class="star" d="M350 20 363 54 400 55 371 78 381 113 350 93 319 113 329 78 300 55 337 54Z" fill="#f2d781" stroke="#af8c4e" stroke-width="3"/>
+      <g id="ornaments"></g>
+    </svg>
+  </div>
+  <section class="locked" id="locked" hidden><h2>Подарок пока ждёт вас</h2><p>Соберите все 24 марки в календаре, и конверт под ёлкой можно будет открыть.</p><p class="status" id="progress"></p><a class="button" href="index.html">Вернуться к календарю</a></section>
+  <section class="unlocked" id="unlocked" hidden>
+    <div class="giftBox"><span class="eyebrow">Конверт под ёлкой</span><h2>Сотрите слой и откройте письмо</h2><p>Внутри — ваш выбор из трёх ответных писем. Выберите ситуацию, которая сейчас ближе к вашей практике.</p><div class="scratch" id="scratch"><span class="under">Вам ответное письмо ✉</span><canvas width="860" height="264" aria-label="Сотрите защитный слой подарка"></canvas></div><button class="skip" id="skip" type="button">Открыть без стирания</button></div>
+    <div class="replyArea" id="replyArea" hidden><h2>Выберите ответное письмо</h2><p>В каждом письме — вопросы, то, чего лучше не делать сгоряча, и первый шаг, который можно попробовать на практике.</p><div class="choices" role="group" aria-label="Выбор ответного письма"><button class="choice" data-reply="0" aria-pressed="false">Домашка снова не сделана<small>Ребёнок · Сэм и Дин</small></button><button class="choice" data-reply="1" aria-pressed="false">Родитель просит грамматику<small>Ребёнок · Грэм</small></button><button class="choice" data-reply="2" aria-pressed="false">«Давайте просто поговорим»<small>Взрослый · Аманда</small></button></div><article class="letter" id="replyLetter" hidden></article></div>
+    <p class="consult" id="consult" hidden>Если захочется разобрать вашу собственную ситуацию, <a href="https://t.me/Elena_Malakhova" target="_blank" rel="noopener noreferrer">напишите мне</a>. На консультации мы можем вместе посмотреть на урок, разговор с родителем или материалы и выбрать следующий шаг.</p>
+  </section>
+  <footer class="contacts"><a href="https://www.instagram.com/elena_malakhova_edu/" target="_blank" rel="noopener noreferrer">Instagram · @elena_malakhova_edu</a><span>·</span><a href="https://t.me/Elena_Malakhova" target="_blank" rel="noopener noreferrer">Telegram · @Elena_Malakhova</a></footer>
+</main>
+<script src="reply-letters.js"></script><script src="gift.js"></script><script src="snow.js"></script>
+</body>
+</html>
